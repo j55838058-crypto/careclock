@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  ::selection {
+    background-color: theme('colors.pine.100');
+  }
+  *:focus-visible {
+    outline: 2px solid theme('colors.pine.500');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-sand-300 rounded-xl2 shadow-soft;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-pine-500 text-white hover:bg-pine-600;
+  }
+  .btn-secondary {
+    @apply btn bg-white border border-sand-300 text-ink hover:bg-sand-200;
+  }
+  .btn-amber {
+    @apply btn bg-amber-500 text-white hover:bg-amber-600;
+  }
+  .btn-danger {
+    @apply btn bg-clay-500 text-white hover:bg-clay-600;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink hover:bg-sand-200;
+  }
+  .input {
+    @apply w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:border-pine-500 focus:ring-1 focus:ring-pine-500;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+/* Pill-capsule streak chain - the signature visual motif (echoes a blister pack). */
+.capsule {
+  width: 1.65rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.capsule::before,
+.capsule::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+.capsule::before {
+  left: 0;
+}
+.capsule::after {
+  right: 0;
+}
