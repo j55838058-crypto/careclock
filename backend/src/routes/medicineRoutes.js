@@ -20,7 +20,9 @@ const medicineValidators = [
     .custom((slots) => slots.every(isValidTimeSlot))
     .withMessage('Time slots must be in HH:MM 24-hour format.'),
   body('daysOfWeek').optional().isArray(),
-  body('intervalHours').optional().isInt({ min: 1, max: 23 }),
+body('intervalHours')
+  .optional({ nullable: true, checkFalsy: true })
+  .isInt({ min: 1, max: 23 }),
   body('stock').optional().isInt({ min: 0 }),
   body('lowStockThreshold').optional().isInt({ min: 0 }),
 ];
